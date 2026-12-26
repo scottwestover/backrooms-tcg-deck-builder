@@ -1,8 +1,28 @@
 name = "backrooms-discord-bot"
 main = "./src/server.js"
 compatibility_date="2023-05-18"
+keep_vars = true
+
+
+[observability.logs]
+enabled = false
+head_sampling_rate = 1
+invocation_logs = false
+persist = false
+
+[observability.traces]
+enabled = false
+head_sampling_rate = 1
+persist = false
+
+[observability.issue_detection]
+enabled = true
 
 # [secrets]
 # DISCORD_TOKEN
 # DISCORD_PUBLIC_KEY
 # DISCORD_APPLICATION_ID
+# ANNOUNCEMENT_CHANNEL_ID
+# DISCORD_TEST_GUILD_ID
+# FIRESTORE_SA_JSON
+# SUPPORTED_DISCORD_SERVER_ID

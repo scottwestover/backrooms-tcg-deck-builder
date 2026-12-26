@@ -74,7 +74,7 @@ async function getAccessToken(serviceAccount) {
  * @param {object} env The Cloudflare environment variables.
  * @returns {Promise<Response>}
  */
-async function firestoreFetch(path, options = {}, env) {
+export async function firestoreFetch(path, options = {}, env) {
   const serviceAccount = JSON.parse(env.FIRESTORE_SA_JSON);
   const projectId = serviceAccount.project_id;
   const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${path}`;

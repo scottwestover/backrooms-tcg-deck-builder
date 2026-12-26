@@ -12,7 +12,7 @@
     "fix": "eslint --fix '**/*.js'",
     "lint": "eslint '**/*.js'",
     "register": "node --env-file=.dev.vars src/register.js",
-    "publish": "wrangler deploy"
+    "deploy": "wrangler deploy"
   },
   "keywords": [],
   "author": "Scott Westover <scottwestover2006@gmail.com>",
