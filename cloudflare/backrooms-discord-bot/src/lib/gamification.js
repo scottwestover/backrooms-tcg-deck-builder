@@ -4,7 +4,7 @@
 
 const SCENARIO_PARTICIPATION_BONUS = 50;
 const FULL_COMPLETION_BONUS = 150;
-const XP_PER_LEVEL = 500;
+export const XP_PER_LEVEL = 500;
 
 /**
  * Processes a trial completion attempt, calculates XP, and determines achievements.

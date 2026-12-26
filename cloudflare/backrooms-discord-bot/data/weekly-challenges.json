@@ -1,0 +1,41 @@
+{
+  "currentSeason": "7",
+  "seasons": [
+    {
+      "id": "7",
+      "name": "Season 7",
+      "weeks": [
+        {
+          "week": 1,
+          "name": "Hazardous Exploration",
+          "challenges": [
+            {
+              "id": "s7w1c1",
+              "name": "Lootin Lockers",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c2",
+              "name": "Water Works",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c3",
+              "name": "Buried Treasure",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c4",
+              "name": "Claim the Campsite",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

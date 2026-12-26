@@ -77,7 +77,7 @@ async function getAccessToken(serviceAccount) {
 export async function firestoreFetch(path, options = {}, env) {
   const serviceAccount = JSON.parse(env.FIRESTORE_SA_JSON);
   const projectId = serviceAccount.project_id;
-  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${path}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents${path.startsWith(':') ? '' : '/'}${path}`;
   const accessToken = await getAccessToken(serviceAccount);
   const defaultHeaders = {
     'Content-Type': 'application/json',

@@ -8,6 +8,7 @@ import {
   HELP_COMMAND,
   GETTING_STARTED_COMMAND,
 } from './commands.js';
+import { WEEKLY_COMMANDS } from './weekly/commands.js';
 import dotenv from 'dotenv';
 import process from 'node:process';
 
@@ -71,4 +72,36 @@ if (response.ok) {
     console.error('Error reading body from request:', err);
   }
   console.error(errorText);
+}
+
+/**
+ * Weekly Challenge commands are for staff only, so they are registered to the
+ * supported server instead of globally.
+ */
+const guildId = process.env.SUPPORTED_DISCORD_SERVER_ID;
+
+if (guildId) {
+  const guildResponse = await fetch(
+    `https://discord.com/api/v10/applications/${applicationId}/guilds/${guildId}/commands`,
+    {
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bot ${token}`,
+      },
+      method: 'PUT',
+      body: JSON.stringify(WEEKLY_COMMANDS),
+    },
+  );
+
+  if (guildResponse.ok) {
+    console.log('Registered weekly challenge commands');
+  } else {
+    console.error(
+      `Error registering weekly challenge commands: ${guildResponse.status} ${await guildResponse.text()}`,
+    );
+  }
+} else {
+  console.log(
+    'SUPPORTED_DISCORD_SERVER_ID is not set, skipping weekly challenge commands',
+  );
 }

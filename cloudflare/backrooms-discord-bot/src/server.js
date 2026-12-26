@@ -46,6 +46,7 @@ import {
   createLevelUpEmbed,
   createTrialCompletionEmbed,
 } from './lib/discord.js';
+import { isWeeklyInteraction, handleWeekly } from './weekly/handlers.js';
 
 // Create a service object for Firestore operations to enable easier mocking
 const firestoreService = {
@@ -85,7 +86,7 @@ router.get('/', (request, env) => {
 /**
  * Main route for all requests sent from Discord.
  */
-router.post('/', async (request, env) => {
+router.post('/', async (request, env, ctx) => {
   const { isValid, interaction } = await server.verifyDiscordRequest(
     request,
     env,
@@ -100,6 +101,11 @@ router.post('/', async (request, env) => {
   if (interaction.type === InteractionType.PING) {
     console.log('Handling PING request.');
     return new JsonResponse({ type: InteractionResponseType.PONG });
+  }
+
+  // Weekly Challenges live in their own module, separate from Wander Trials
+  if (isWeeklyInteraction(interaction)) {
+    return new JsonResponse(handleWeekly(interaction, env, ctx));
   }
 
   if (interaction.type === InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE) {
