@@ -1,7 +1,7 @@
 /**
  * This library contains the logic for generating a user's profile.
  */
-import trials from '../../data/wander-trials.json' assert { type: 'json' };
+import trials from '../../data/wander-trials.json' with { type: 'json' };
 
 const XP_PER_LEVEL = 500;
 

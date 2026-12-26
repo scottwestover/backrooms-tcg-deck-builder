@@ -1,5 +1,5 @@
 import * as jose from 'jose';
-import trials from '../../data/wander-trials.json' assert { type: 'json' };
+import trials from '../../data/wander-trials.json' with { type: 'json' };
 
 // Simple in-memory cache for the access token
 let accessTokenCache = {

@@ -38,7 +38,7 @@ import {
   createTrialResponseEmbed,
 } from './lib/gamification.js';
 import { createProfileEmbed } from './lib/profile.js';
-import trials from '../data/wander-trials.json' assert { type: 'json' };
+import trials from '../data/wander-trials.json' with { type: 'json' };
 import {
   getDiscordUserId,
   getDiscordUserName,

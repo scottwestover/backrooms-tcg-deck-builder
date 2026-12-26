@@ -1,5 +1,5 @@
-import archetypesData from '../../data/archetypes.json' assert { type: 'json' };
-import cardsData from '../../data/cards.json' assert { type: 'json' };
+import archetypesData from '../../data/archetypes.json' with { type: 'json' };
+import cardsData from '../../data/cards.json' with { type: 'json' };
 
 // Create a map of cards for easy lookup
 const cardsMap = new Map(cardsData.map((card) => [card.id, card]));
