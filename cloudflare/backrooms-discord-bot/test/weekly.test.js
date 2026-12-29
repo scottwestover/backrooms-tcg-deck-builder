@@ -47,6 +47,14 @@ describe('Weekly Challenges', () => {
       if (url.includes('/users/')) {
         return Response.json({ username: 'player' });
       }
+      if (url.endsWith(':batchGet')) {
+        return Response.json(
+          body.documents.map((name) => {
+            const doc = docs[name.split('/documents/')[1]];
+            return doc ? { found: { name, ...doc } } : { missing: name };
+          }),
+        );
+      }
       if (url.endsWith(':commit')) {
         commits++;
         if (conflicts-- > 0) {
@@ -137,6 +145,52 @@ describe('Weekly Challenges', () => {
     expect(user().totalXp.integerValue).to.equal('200');
     await log([]);
     expect(user().totalXp.integerValue).to.equal('0');
+  });
+
+  it('corrects XP after a submission is deleted in the database', async () => {
+    await log(['s7w1c1', 's7w1c2']);
+    delete docs['weeklySeasons/7/submissions/1_u1'];
+    await log(['s7w1c1']);
+    expect(user().totalXp.integerValue).to.equal('100');
+  });
+
+  it('retries a trial save if the user changed in between', async () => {
+    const userDoc = (xp) => ({
+      updateTime: String(xp),
+      fields: {
+        totalXp: { integerValue: String(xp) },
+        level: { integerValue: '0' },
+      },
+    });
+    let reads = 0;
+    const writes = [];
+    global.fetch.restore();
+    sinon.stub(global, 'fetch').callsFake(async (url, options = {}) => {
+      if (url.includes('oauth2')) {
+        return Response.json({ access_token: 't', expires_in: 3600 });
+      }
+      if (options.method === 'PATCH') {
+        writes.push({ url, body: JSON.parse(options.body) });
+        return writes.length === 1
+          ? new Response('FAILED_PRECONDITION', { status: 400 })
+          : Response.json({});
+      }
+      return Response.json(userDoc(++reads * 100));
+    });
+
+    await send({
+      type: 3,
+      data: {
+        custom_id: 'select_challenges_1',
+        values: ['trial_1_challenge_1'],
+      },
+    });
+
+    expect(writes).to.have.length(2);
+    expect(writes[1].url).to.include('currentDocument.updateTime=200');
+    expect(writes[1].body.fields.totalXp.integerValue).to.not.equal(
+      writes[0].body.fields.totalXp.integerValue,
+    );
   });
 
   it('keeps existing trial progress', async () => {

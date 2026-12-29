@@ -16,6 +16,8 @@ allow them under Server Settings > Integrations.
 - Right-click a submission > Apps > **Log Challenges**, then tick the challenges.
   Run it again to correct an entry.
 - `/weekly-leaderboard` shows a private preview; `post:True` posts it.
+- XP is recalculated from a player’s submissions each time one is saved, so
+  never remove past seasons or weeks from the data file.
 
 ## Adding a week
 Add it to `data/weekly-challenges.json` and deploy. Keep challenge IDs unique
