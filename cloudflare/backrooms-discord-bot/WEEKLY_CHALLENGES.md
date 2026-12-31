@@ -21,8 +21,8 @@ allow them under Server Settings > Integrations.
 
 ## Adding a week
 Add it to `data/weekly-challenges.json` and deploy. Keep challenge IDs unique
-and do not change them once results are logged. The latest week in the file is
-selected by default.
+and do not change them once results are logged. With more than one week, the
+command asks for the week first.
 
 ## Test checklist (dev bot, test server, test Firebase project)
 1. Log a submission; check `/profile` shows the XP.

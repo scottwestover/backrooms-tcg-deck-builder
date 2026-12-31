@@ -125,7 +125,7 @@ describe('Weekly Challenges', () => {
     expect(commits).to.equal(0);
   });
 
-  it('shows the checklist from the message command', async () => {
+  it('asks for the week, then shows its challenges', async () => {
     await send({
       type: 2,
       data: {
@@ -134,8 +134,19 @@ describe('Weekly Challenges', () => {
         resolved: { messages: { m1: { author: { id: 'u1' } } } },
       },
     });
-    const select = replies[0].components[0].components[0];
-    expect(select.options).to.have.length(4);
+    expect(replies[0].components).to.have.length(1);
+    expect(replies[0].components[0].components[0].options).to.have.length(8);
+
+    await send({
+      type: 3,
+      data: { custom_id: 'wc:week:7:u1:m1', values: ['2'] },
+    });
+    const challenges = replies[1].components[1].components[0];
+    expect(challenges.options.map((o) => o.value)).to.deep.equal([
+      's7w2c1',
+      's7w2c2',
+      's7w2c3',
+    ]);
   });
 
   it('applies only the XP difference when an entry is edited', async () => {

@@ -90,7 +90,9 @@ function defer(interaction, env, ctx, type, flags, work) {
 }
 
 async function buildChecklist(season, week, userId, messageId, env, notice) {
-  const submission = await getSubmission(season.id, week.week, userId, env);
+  // No week chosen yet: only the week dropdown is shown
+  const submission =
+    week && (await getSubmission(season.id, week.week, userId, env));
   const completed = submission?.challengeIds || [];
   const components = [];
 
@@ -101,14 +103,22 @@ async function buildChecklist(season, week, userId, messageId, env, notice) {
         {
           type: MessageComponentTypes.STRING_SELECT,
           custom_id: `${PREFIX}week:${season.id}:${userId}:${messageId}`,
+          placeholder: 'Select a week...',
           options: season.weeks.slice(-25).map((w) => ({
             label: `Week ${w.week}: ${w.name}`,
             value: String(w.week),
-            default: w.week === week.week,
+            default: w.week === week?.week,
           })),
         },
       ],
     });
+  }
+
+  if (!week) {
+    return {
+      content: `**${season.name}**\nPlayer: <@${userId}>\nWhich week is this for?`,
+      components,
+    };
   }
 
   components.push({
@@ -159,7 +169,8 @@ function handleLogCommand(interaction, env, ctx) {
   if (author.bot) return ephemeral('That message was posted by a bot.');
 
   const season = findSeason(weekly.currentSeason);
-  const week = season.weeks.at(-1); // Latest week in the file
+  // With several weeks, the reviewer picks one first
+  const week = season.weeks.length === 1 ? season.weeks[0] : null;
 
   return defer(
     interaction,
