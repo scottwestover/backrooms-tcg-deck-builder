@@ -16,7 +16,7 @@ import {
 } from '../src/commands.js';
 import sinon from 'sinon';
 import server from '../src/server.js';
-import trials from '../data/wander-trials.json' assert { type: 'json' };
+import trials from '../data/wander-trials.json' with { type: 'json' };
 import { calculateTrialResults } from '../src/lib/gamification.js';
 
 describe('Server', () => {

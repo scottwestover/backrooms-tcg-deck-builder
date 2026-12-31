@@ -1,0 +1,227 @@
+{
+  "currentSeason": "7",
+  "seasons": [
+    {
+      "id": "7",
+      "name": "Season 7",
+      "weeks": [
+        {
+          "week": 1,
+          "name": "Hazardous Exploration [Setting Up Shop]",
+          "challenges": [
+            {
+              "id": "s7w1c1",
+              "name": "Lootin Lockers",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c2",
+              "name": "Water Works",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c3",
+              "name": "Buried Treasure",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w1c4",
+              "name": "Claim the Campsite",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 2,
+          "name": "The First Shard [No Mercy]",
+          "challenges": [
+            {
+              "id": "s7w2c1",
+              "name": "Dream Works",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w2c2",
+              "name": "No Mercy",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w2c3",
+              "name": "Returning to Camp",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 3,
+          "name": "Instability",
+          "challenges": [
+            {
+              "id": "s7w3c1",
+              "name": "Dangerous Waters",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w3c2",
+              "name": "Into the Unknown Depths Below",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w3c3",
+              "name": "The Dry Room",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 4,
+          "name": "The Second Shard [Dreaming Darkly]",
+          "challenges": [
+            {
+              "id": "s7w4c1",
+              "name": "The Power of the First Shard",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w4c2",
+              "name": "The Dream Pool",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w4c3",
+              "name": "A Creepy Reflection",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w4c4",
+              "name": "Overwhelming Darkness",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 5,
+          "name": "The Third Shard [Darkness Beyond]",
+          "challenges": [
+            {
+              "id": "s7w5c1",
+              "name": "The Power of the Second Shard",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w5c2",
+              "name": "The Darkened Poolrooms",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w5c3",
+              "name": "He Senses Your Terror",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w5c4",
+              "name": "Barruk, the Apex Predator",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 6,
+          "name": "The Endangered Encampment",
+          "challenges": [
+            {
+              "id": "s7w6c1",
+              "name": "Finding Josan",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w6c2",
+              "name": "The Swarm",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w6c3",
+              "name": "The Tentacled Menace",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 7,
+          "name": "The Fourth Shard [Sanity Shattered]",
+          "challenges": [
+            {
+              "id": "s7w7c1",
+              "name": "The Power Of The Third Shard",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w7c2",
+              "name": "The Deepest Part Of The Aqua Zone",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w7c3",
+              "name": "Impending Doom",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w7c4",
+              "name": "The Perfect Defense",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        },
+        {
+          "week": 8,
+          "name": "Dark Reminiscenses",
+          "challenges": [
+            {
+              "id": "s7w8c1",
+              "name": "The All-Seeing Sentinel",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w8c2",
+              "name": "Time Is Running Out",
+              "points": 1,
+              "xp": 100
+            },
+            {
+              "id": "s7w8c3",
+              "name": "The Conductor’s Terrifying Inheritance",
+              "points": 1,
+              "xp": 100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import * as jose from 'jose';
-import trials from '../../data/wander-trials.json' assert { type: 'json' };
+import trials from '../../data/wander-trials.json' with { type: 'json' };
 
 // Simple in-memory cache for the access token
 let accessTokenCache = {
@@ -77,7 +77,7 @@ async function getAccessToken(serviceAccount) {
 export async function firestoreFetch(path, options = {}, env) {
   const serviceAccount = JSON.parse(env.FIRESTORE_SA_JSON);
   const projectId = serviceAccount.project_id;
-  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${path}`;
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents${path.startsWith(':') ? '' : '/'}${path}`;
   const accessToken = await getAccessToken(serviceAccount);
   const defaultHeaders = {
     'Content-Type': 'application/json',
@@ -186,7 +186,12 @@ export async function getDiscordUser(discordId, env) {
       throw new Error(`Failed to get user: ${error}`);
     }
     const rawDoc = await response.json();
-    return parseFirestoreDocument(rawDoc); // Parse the raw Firestore document
+    const user = parseFirestoreDocument(rawDoc); // Parse the raw Firestore document
+    // Non-enumerable, so it is never copied or saved back as a user field
+    if (user) {
+      Object.defineProperty(user, 'updateTime', { value: rawDoc.updateTime });
+    }
+    return user;
   } catch (error) {
     console.error('Error fetching user:', error);
     throw error;
@@ -198,13 +203,17 @@ export async function getDiscordUser(discordId, env) {
  * @param {string} discordId The user's Discord ID.
  * @param {object} data The data to write to the document.
  * @param {object} env The Cloudflare environment variables.
- * @returns {Promise<object>}
+ * @param {object} [precondition] Only write if `exists` or `updateTime` match.
+ * @returns {Promise<object>} Throws with `isConflict` set if they do not.
  */
-export async function updateDiscordUser(discordId, data, env) {
+export async function updateDiscordUser(discordId, data, env, precondition) {
+  const query = Object.entries(precondition || {})
+    .map(([k, v]) => `currentDocument.${k}=${encodeURIComponent(v)}`)
+    .join('&');
   // Firestore REST API uses POST for create and PATCH for update.
   // For simplicity, we can use PATCH with a document path to create or update.
   const response = await firestoreFetch(
-    `discordUsers/${discordId}`,
+    `discordUsers/${discordId}${query && `?${query}`}`,
     {
       method: 'PATCH',
       body: JSON.stringify(data),
@@ -214,7 +223,10 @@ export async function updateDiscordUser(discordId, data, env) {
 
   if (!response.ok) {
     const error = await response.text();
-    throw new Error(`Failed to update user: ${error}`);
+    const failure = new Error(`Failed to update user: ${error}`);
+    failure.isConflict =
+      response.status === 409 || error.includes('FAILED_PRECONDITION');
+    throw failure;
   }
 
   return response.json();

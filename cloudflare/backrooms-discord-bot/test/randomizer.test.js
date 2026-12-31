@@ -7,7 +7,7 @@ import {
   getDeckbuilderUrl,
   findArchetypeKeyByName,
 } from '../src/lib/randomizer.js';
-import archetypesData from '../data/archetypes.json' assert { type: 'json' };
+import archetypesData from '../data/archetypes.json' with { type: 'json' };
 
 describe('Randomizer Library', () => {
   describe('generateDeck', () => {

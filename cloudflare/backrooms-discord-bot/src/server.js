@@ -38,7 +38,7 @@ import {
   createTrialResponseEmbed,
 } from './lib/gamification.js';
 import { createProfileEmbed } from './lib/profile.js';
-import trials from '../data/wander-trials.json' assert { type: 'json' };
+import trials from '../data/wander-trials.json' with { type: 'json' };
 import {
   getDiscordUserId,
   getDiscordUserName,
@@ -46,6 +46,7 @@ import {
   createLevelUpEmbed,
   createTrialCompletionEmbed,
 } from './lib/discord.js';
+import { isWeeklyInteraction, handleWeekly } from './weekly/handlers.js';
 
 // Create a service object for Firestore operations to enable easier mocking
 const firestoreService = {
@@ -85,7 +86,7 @@ router.get('/', (request, env) => {
 /**
  * Main route for all requests sent from Discord.
  */
-router.post('/', async (request, env) => {
+router.post('/', async (request, env, ctx) => {
   const { isValid, interaction } = await server.verifyDiscordRequest(
     request,
     env,
@@ -100,6 +101,11 @@ router.post('/', async (request, env) => {
   if (interaction.type === InteractionType.PING) {
     console.log('Handling PING request.');
     return new JsonResponse({ type: InteractionResponseType.PONG });
+  }
+
+  // Weekly Challenges live in their own module, separate from Wander Trials
+  if (isWeeklyInteraction(interaction)) {
+    return new JsonResponse(handleWeekly(interaction, env, ctx));
   }
 
   if (interaction.type === InteractionType.APPLICATION_COMMAND_AUTOCOMPLETE) {
@@ -456,20 +462,35 @@ router.post('/', async (request, env) => {
 
       const discordId = getDiscordUserId(interaction);
       console.log(`attempting to connect to firestore for user id: ${discordId}`);
-      const discordUser = await firestoreService.getDiscordUser(discordId, env);
-      console.log('recieved discord user from firestore');
-      
-      const results = calculateTrialResults(
-        discordUser,
-        trial,
-        completedChallenges,
-        getDiscordUserName(interaction),
-      );
-      // console.log('Trial results:', JSON.stringify(results, null, 2));
-      console.log('recieved trial results');
+      // Read, calculate and save. If the user changed in between (for example
+      // a Weekly Challenge being logged), start again with the new data.
+      let results;
+      for (let attempt = 1; ; attempt++) {
+        const discordUser = await firestoreService.getDiscordUser(discordId, env);
+        console.log('recieved discord user from firestore');
 
-      const serializedUser = firestoreService.serializeFirestoreDocument(results.updatedUser);
-      await firestoreService.updateDiscordUser(discordId, serializedUser, env);
+        results = calculateTrialResults(
+          discordUser,
+          trial,
+          completedChallenges,
+          getDiscordUserName(interaction),
+        );
+        console.log('recieved trial results');
+
+        let precondition;
+        if (!discordUser) precondition = { exists: false };
+        else if (discordUser.updateTime) {
+          precondition = { updateTime: discordUser.updateTime };
+        }
+
+        try {
+          const serializedUser = firestoreService.serializeFirestoreDocument(results.updatedUser);
+          await firestoreService.updateDiscordUser(discordId, serializedUser, env, precondition);
+          break;
+        } catch (error) {
+          if (!error.isConflict || attempt === 3) throw error;
+        }
+      }
       const embed = createTrialResponseEmbed(results);
 
       // --- Community Achievement Announcements --- //
